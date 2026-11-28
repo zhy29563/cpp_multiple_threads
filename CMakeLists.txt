@@ -9,7 +9,7 @@ FIND_PACKAGE(Threads REQUIRED)
 
 # 指定CPLUSPLUS标准
 SET(CMAKE_CXX_STANDARD_REQUIRED ON)
-SET(CMAKE_CXX_STANDARD 11)
+SET(CMAKE_CXX_STANDARD 17)
 SET(CMAKE_C_STANDARD 11)
 SET(CMAKE_C_STANDARD_REQUIRED ON)
 
@@ -79,3 +79,11 @@ ADD_THREAD_EXAMPLE(036_packaged_task sources/036_packaged_task.cpp)
 ADD_THREAD_EXAMPLE(037_shared_future sources/037_shared_future.cpp)
 ADD_THREAD_EXAMPLE(038_future_wait sources/038_future_wait.cpp)
 ADD_THREAD_EXAMPLE(039_std_ref sources/039_std_ref.cpp)
+
+#######################################################################################################################
+# C++17 并发特性
+#######################################################################################################################
+ADD_THREAD_EXAMPLE(041_shared_mutex sources/041_shared_mutex.cpp)
+ADD_THREAD_EXAMPLE(042_scoped_lock sources/042_scoped_lock.cpp)
+ADD_THREAD_EXAMPLE(043_atomic_is_always_lock_free sources/043_atomic_is_always_lock_free.cpp)
+ADD_THREAD_EXAMPLE(044_parallel_algorithms sources/044_parallel_algorithms.cpp)
