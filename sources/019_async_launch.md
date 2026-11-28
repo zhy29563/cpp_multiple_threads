@@ -12,7 +12,7 @@
      - 对返回的`future`调用`get()`或`wait()`
      - 如果最后一个执行`返回之future所代表的shared state`的object被销毁
    - 这意味着对`async()`的调用会造成停滞直到`func`完成——如果`async()`的返回值未被使用的话
-2. std::future<> async(std::launch::async, _callable func, args...)
+2. std::future<> async(std::launch::deferred, _callable func, args...)
    - 传递`func`并夹带实参`args`，形成一个推迟任务。当对返回的`future`调用`wait()`或`get()`，那个推迟任务即被`同步调用`
    - 如果既没有调用`get()`亦没有调用`wait()`，那个推迟任务绝不会启动
 3. std::future<> async( _callable func, args...)

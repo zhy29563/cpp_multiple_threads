@@ -10,10 +10,11 @@
 #include <iostream>
 #include <future>
 #include <exception>
+#include <cstdlib>
 
 struct my_exception : public std::exception
 {
-    const char * what () const throw ()
+    const char* what() const noexcept
     {
         return "C++ Exception";
     }
@@ -38,5 +39,5 @@ int main()
         std::cerr << "Exception: " << e.what() << std::endl;
     }
 
-    return EXIT_FAILURE;
+    return EXIT_SUCCESS;
 }
