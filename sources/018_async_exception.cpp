@@ -7,37 +7,25 @@
  * 需要谐同get()做出“以同步方式调用该操作”所做的相同动作即可。
  */
 
-#include <iostream>
-#include <future>
-#include <exception>
 #include <cstdlib>
+#include <exception>
+#include <future>
+#include <iostream>
 
-struct my_exception : public std::exception
-{
-    const char* what() const noexcept
-    {
-        return "C++ Exception";
-    }
+struct my_exception : public std::exception {
+  const char* what() const noexcept { return "C++ Exception"; }
 };
 
-void task_exception()
-{
-    throw my_exception();
-}
+void task_exception() { throw my_exception(); }
 
+int main() {
+  std::future<void> result_future = std::async(task_exception);
 
+  try {
+    result_future.get();
+  } catch (const std::exception& e) {
+    std::cerr << "Exception: " << e.what() << std::endl;
+  }
 
-int main()
-{
-    std::future<void> result_future = std::async(task_exception);
-
-    try {
-        result_future.get();
-    }
-    catch (const std::exception& e)
-    {
-        std::cerr << "Exception: " << e.what() << std::endl;
-    }
-
-    return EXIT_SUCCESS;
+  return EXIT_SUCCESS;
 }
